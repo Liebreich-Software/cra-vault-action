@@ -1,0 +1,56 @@
+name: CI — Tests & Self-Dogfood
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm run check
+      - run: npm test
+
+  dogfood-clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: clean
+        uses: ./
+        with:
+          path: fixtures/clean
+          fail-on: any
+          sarif-path: /tmp/clean.sarif
+          report-path: /tmp/clean.json
+      - name: Assert green status on clean fixture
+        run: |
+          test "${{ steps.clean.outputs.status }}" = "green"
+          test "${{ steps.clean.outputs.kev_matches }}" = "0"
+          test "${{ steps.clean.outputs.retention_gaps }}" = "0"
+
+  dogfood-vulnerable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: vuln
+        uses: ./
+        with:
+          path: fixtures/vulnerable
+          fail-on: none
+          art14-awareness-timestamp: "2026-12-30T00:00:00Z"
+          sarif-path: /tmp/vuln.sarif
+          report-path: /tmp/vuln.json
+      - name: Assert detections on vulnerable fixture
+        run: |
+          test "${{ steps.vuln.outputs.status }}" = "action_required"
+          test "${{ steps.vuln.outputs.kev_matches }}" = "1"
+          test "${{ steps.vuln.outputs.retention_gaps }}" = "1"
+          test "${{ steps.vuln.outputs.ai_sdks_found }}" = "1"

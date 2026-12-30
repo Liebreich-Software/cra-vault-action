@@ -1,0 +1,72 @@
+name: "CRA-Vault EU CRA & AI Act Gate"
+description: "Zero-egress EU CRA 90d vs 10yr Annex VII gap, offline CISA KEV/EUVD SBOM scan, AI Act Art. 50 & Ed25519 verifier."
+author: "Liebreich Software"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Repository directory to scan (relative to workspace root)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit non-zero condition: 'none' (advisory, default), 'kev', 'retention-gap', 'ai-disclosure', or 'any'."
+    required: false
+    default: "none"
+  sarif-path:
+    description: "Output file path for GitHub Code Scanning SARIF 2.1.0 report. Set empty to disable."
+    required: false
+    default: "cra-vault-report.sarif"
+  report-path:
+    description: "Output file path for deterministic JSON report. Set empty to disable."
+    required: false
+    default: "cra-vault-report.json"
+  art14-awareness-timestamp:
+    description: "Optional ISO-8601 UTC timestamp of awareness of an actively exploited vulnerability to compute EU CRA Art. 14 24h / 72h / 14d deadlines."
+    required: false
+    default: ""
+  include-product-watch:
+    description: "Include lower-severity informational single-token product name matches ('true' or 'false')."
+    required: false
+    default: "false"
+  verify-manifest:
+    description: "Optional path to a signed liebreich-attestation-v1 Annex VII manifest.json to verify offline instead of scanning."
+    required: false
+    default: ""
+  verify-jwk:
+    description: "Optional path to pinned Ed25519 public key JWK file when verify-manifest is set."
+    required: false
+    default: ""
+  verify-jwks:
+    description: "Optional path to pinned Ed25519 JWKS file when verify-manifest is set."
+    required: false
+    default: ""
+  verify-bundle-dir:
+    description: "Optional extracted bundle directory to verify per-file SHA-256 hashes alongside verify-manifest."
+    required: false
+    default: ""
+
+outputs:
+  status:
+    description: "Overall evaluation status: 'green', 'advisory', 'action_required', 'verified', or 'invalid'."
+  packages_count:
+    description: "Total dependency components parsed across lockfiles and SBOMs."
+  kev_matches:
+    description: "Count of offline CISA KEV / ENISA EUVD matches found."
+  retention_gaps:
+    description: "Count of GitHub Actions upload-artifact steps below EU CRA Annex VII 10-year (3,652-day) retention."
+  ai_sdks_found:
+    description: "Count of detected AI SDK dependencies triggering EU AI Act Art. 50 disclosure review."
+  security_policy_present:
+    description: "Whether SECURITY.md or .well-known/security.txt was detected ('true' or 'false')."
+  sarif_path:
+    description: "Path to generated SARIF 2.1.0 file (empty if disabled)."
+  report_path:
+    description: "Path to generated JSON report file (empty if disabled)."
+  manifest_valid:
+    description: "Manifest verification result when verify-manifest is used ('true', 'false', or '')."
+
+runs:
+  using: "node20"
+  main: "src/action.js"

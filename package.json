@@ -1,0 +1,41 @@
+{
+  "name": "cra-vault-action",
+  "version": "1.0.0",
+  "description": "Zero-egress, zero-dependency GitHub Action & CLI for EU CRA Annex VII 10-year retention gap checks, offline CISA KEV / ENISA EUVD lockfile scanning, EU AI Act Art. 50 checks, SARIF 2.1.0, and offline Ed25519 manifest verification.",
+  "main": "src/action.js",
+  "bin": {
+    "cra-vault-check": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node --check src/scanner.js && node --check src/verifier.js && node --check src/action.js && node --check src/cli.js",
+    "test": "node --test --test-reporter=spec tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/cra-vault-action.git"
+  },
+  "homepage": "https://liebreichsoftware.com/cra-vault/",
+  "bugs": {
+    "url": "https://github.com/Liebreich-Software/cra-vault-action/issues",
+    "email": "support@liebreichsoftware.com"
+  },
+  "keywords": [
+    "eu-cra",
+    "cyber-resilience-act",
+    "sbom",
+    "cisa-kev",
+    "enisa-euvd",
+    "sarif",
+    "ai-act",
+    "github-action",
+    "ed25519",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
