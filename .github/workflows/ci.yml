@@ -31,10 +31,14 @@ jobs:
           sarif-path: /tmp/clean.sarif
           report-path: /tmp/clean.json
       - name: Assert green status on clean fixture
+        env:
+          OUT_STATUS: ${{ steps.clean.outputs.status }}
+          OUT_KEV: ${{ steps.clean.outputs.kev_matches }}
+          OUT_GAPS: ${{ steps.clean.outputs.retention_gaps }}
         run: |
-          test "${{ steps.clean.outputs.status }}" = "green"
-          test "${{ steps.clean.outputs.kev_matches }}" = "0"
-          test "${{ steps.clean.outputs.retention_gaps }}" = "0"
+          test "${OUT_STATUS}" = "green"
+          test "${OUT_KEV}" = "0"
+          test "${OUT_GAPS}" = "0"
 
   dogfood-vulnerable:
     runs-on: ubuntu-latest
@@ -49,8 +53,13 @@ jobs:
           sarif-path: /tmp/vuln.sarif
           report-path: /tmp/vuln.json
       - name: Assert detections on vulnerable fixture
+        env:
+          OUT_STATUS: ${{ steps.vuln.outputs.status }}
+          OUT_KEV: ${{ steps.vuln.outputs.kev_matches }}
+          OUT_GAPS: ${{ steps.vuln.outputs.retention_gaps }}
+          OUT_AI_SDKS: ${{ steps.vuln.outputs.ai_sdks_found }}
         run: |
-          test "${{ steps.vuln.outputs.status }}" = "action_required"
-          test "${{ steps.vuln.outputs.kev_matches }}" = "1"
-          test "${{ steps.vuln.outputs.retention_gaps }}" = "1"
-          test "${{ steps.vuln.outputs.ai_sdks_found }}" = "1"
+          test "${OUT_STATUS}" = "action_required"
+          test "${OUT_KEV}" = "1"
+          test "${OUT_GAPS}" = "1"
+          test "${OUT_AI_SDKS}" = "1"
