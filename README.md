@@ -1,5 +1,7 @@
 # CRA-Vault Action — Zero-Egress EU CRA & AI Act GitHub Action
 
+> **Consolidated / Superseded Notice:** For EU CRA SBOM (`CycloneDX 1.6` + `SPDX 2.3`), offline CISA KEV / ENISA EUVD scanning, Annex VII `90d vs 3,652d` retention-gap checks, and redacted secret scanning, use our **canonical #1 action**: **[`Liebreich-Software/cra-sbom-guard-action@v1`](https://github.com/Liebreich-Software/cra-sbom-guard-action)**. This repository remains unarchived for existing `@v1` workflow compatibility and legacy optional EU AI Act Art. 50 / offline Ed25519 manifest verification (maintenance only). For EU CRA Art. 14 statutory clocks (`24h/72h/14d/1M`) and OASIS CSAF 2.0 VEX, use [`Liebreich-Software/eu-cra-art14-csaf-action@v1`](https://github.com/Liebreich-Software/eu-cra-art14-csaf-action).
+
 <p align="center">
   <img src="docs/screenshots/app-icon-512x512.png" alt="CRA-Vault by Liebreich Software" width="96" />
 </p>
